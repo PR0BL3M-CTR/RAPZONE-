@@ -4,410 +4,418 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RAPZONE 5.0</title>
+<title>RAPZONE — Polski Rap</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#090611;--panel:#171022;--panel2:#261638;--text:#fff;--muted:#b9a9ca;--line:#49305d;--purple:#a45cff;--pink:#ed5bdf}
+:root {
+  --bg:#090711;
+  --panel:#171020;
+  --line:#39244f;
+  --accent:#b76cff;
+  --pink:#ed4ba6;
+  --muted:#b9abc9;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-body.light{--bg:#f4effb;--panel:#fff;--panel2:#eee5fa;--text:#21162e;--muted:#71627e;--line:#ddcfe9}
-header{position:sticky;top:0;background:#100a1bee;backdrop-filter:blur(12px);padding:16px;z-index:5;border-bottom:1px solid var(--line)}
-nav{max-width:1150px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.logo{font-size:27px;font-weight:1000;letter-spacing:3px;color:#c77cff}
-nav a{color:var(--muted);text-decoration:none;font-size:12px;font-weight:bold;margin:5px}
-main{max-width:1150px;margin:auto;padding:22px}
-.hero{padding:55px 25px;border:1px solid #7139a0;border-radius:22px;background:linear-gradient(120deg,#1b0c30,#562078);margin-bottom:25px}
-.hero h1{font-size:clamp(35px,7vw,70px);margin:10px 0}
-.hero p{color:#e2d0f2;line-height:1.7}
-button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:11px 15px;border-radius:10px;cursor:pointer;font-weight:bold}
-button:hover,.btn:hover{border-color:var(--purple)}
-.primary{background:linear-gradient(100deg,#853be7,#c23fe0);color:white;border:0}
-input{width:100%;padding:14px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text);margin:12px 0}
-section{margin:38px 0}
-h2{font-size:25px}
-.muted{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:15px}
-.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}
-.card:hover{border-color:var(--purple);transform:translateY(-3px)}
-.art{height:150px;display:grid;place-items:center;background:linear-gradient(135deg,#291039,#a13ac9);font-size:40px;font-weight:900}
-.cardbody{padding:13px}
-.card h3{margin:5px 0}
-.card p{font-size:12px;color:var(--muted)}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.row button{flex:1}
-.panel{padding:18px}
-.rank{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.rank span:nth-child(2){flex:1;font-weight:bold}
-iframe{width:100%;height:350px;border:0;border-radius:12px}
-.modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;align-items:center;justify-content:center;padding:15px}
-.modal.open{display:flex}
-.modalbox{width:min(700px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
-.modalhead{display:flex;justify-content:space-between;align-items:center}
-.close{font-size:25px;background:none;border:0}
-.avatar{width:95px;height:95px;border-radius:18px;background:linear-gradient(135deg,#7026a2,#d34dd0);display:grid;place-items:center;font-size:30px;font-weight:bold}
-.profile{display:flex;align-items:center;gap:17px;margin:20px 0}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.tabbody{line-height:1.8;color:var(--muted)}
-.tabbody a{color:#c58bff}
-footer{text-align:center;border-top:1px solid var(--line);padding:30px;color:var(--muted);font-size:12px}
-@media(max-width:600px){nav{justify-content:center}main{padding:14px}.hero{padding:35px 18px}}
+body {
+  margin:0;
+  background:radial-gradient(ellipse at 15% 0,#29133f,transparent 38%),var(--bg);
+  color:white;
+  font:15px Arial,sans-serif;
+}
+header {
+  position:sticky;top:0;z-index:5;
+  background:#0b0812ed;
+  border-bottom:1px solid var(--line);
+  padding:14px 5%;
+  display:flex;gap:15px;
+  align-items:center;justify-content:space-between;
+  flex-wrap:wrap;
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px;color:#dfbaff}
+.logo span{color:var(--pink)}
+nav,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button,.btn {
+  border:1px solid var(--line);
+  background:#241632;color:white;
+  padding:10px 14px;border-radius:10px;
+  cursor:pointer;text-decoration:none;
+}
+button:hover,.btn:hover{border-color:var(--accent);background:#392052}
+main{max-width:1180px;margin:28px auto;padding:0 18px}
+.hero {
+  padding:38px 25px;border:1px solid var(--line);
+  border-radius:20px;
+  background:linear-gradient(110deg,#261239,#100c19 70%);
+  margin-bottom:22px;
+}
+.hero h1{font-size:clamp(30px,5vw,54px);margin:10px 0}
+.accent{color:#d39cff}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}
+.card,.panel {
+  background:linear-gradient(145deg,#191226,#100d18);
+  border:1px solid var(--line);border-radius:15px;padding:15px;
+}
+.card{cursor:pointer;transition:.15s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.cover {
+  height:150px;border-radius:10px;
+  background:linear-gradient(135deg,#54217a,#181020);
+  display:grid;place-items:center;
+  font-size:35px;font-weight:900;overflow:hidden;
+}
+.cover img{width:100%;height:100%;object-fit:cover}
+.card h3{margin:12px 0 5px}
+.hidden{display:none!important}
+.section-title {
+  display:flex;justify-content:space-between;
+  align-items:center;gap:12px;margin:25px 0 14px;
+}
+.section-title h2{margin:0}
+.pill {
+  font-size:12px;color:#e4c5ff;
+  border:1px solid #633b83;border-radius:30px;padding:5px 9px;
+}
+input,textarea,select {
+  width:100%;padding:12px;border-radius:9px;
+  border:1px solid var(--line);
+  background:#0d0a14;color:white;margin:6px 0 12px;
+}
+textarea{min-height:90px}
+label{color:var(--muted);font-size:13px}
+.comment{border-top:1px solid var(--line);padding:12px 0}
+.danger{color:#ff9eae}
+.success{color:#9fffc4}
+footer{text-align:center;padding:35px;color:#8f829e}
 </style>
 </head>
 <body>
+
 <header>
-<nav>
-<div class="logo">RAPZONE 5.0</div>
-<div>
-<a href="#artists">RAPERZY</a>
-<a href="#ranking">RANKING</a>
-<a href="#music">MUZYKA</a>
-<a href="#quiz">QUIZ</a>
-</div>
-<button id="theme">☀️</button>
-</nav>
+  <div class="logo">RAP<span>ZONE</span></div>
+  <nav>
+    <button onclick="showPage('home')">Główna</button>
+    <button onclick="showPage('artists')">Wykonawcy</button>
+    <button onclick="showPage('ranking')">Ranking</button>
+    <button onclick="showPage('account')">Konto</button>
+    <button id="adminNav" class="hidden" onclick="showPage('admin')">Admin</button>
+  </nav>
+  <div id="authStatus" class="muted">Niezalogowano</div>
 </header>
 
 <main>
-<section class="hero">
-<div>🔥 POLSKI RAP • RAPZONE 5.0</div>
-<h1>CAŁY POLSKI RAP.<br>JEDNO MIEJSCE.</h1>
-<p>Odkrywaj wykonawców, sprawdzaj muzykę, twórz kolekcję ulubionych i głosuj na swoich faworytów.</p>
-<a class="btn primary" href="#artists">ODKRYWAJ RAPERÓW</a>
+
+<section id="home" class="page">
+  <div class="hero">
+    <span class="pill">POLSKA SCENA RAP</span>
+    <h1>WITAJ W <span class="accent">RAPZONE</span></h1>
+    <p class="muted">Odkrywaj wykonawców, sprawdzaj albumy i głosuj na swoich faworytów.</p>
+    <div class="row">
+      <button onclick="showPage('artists')">Odkryj wykonawców</button>
+      <button onclick="showPage('ranking')">Zobacz ranking</button>
+    </div>
+  </div>
+  <div class="section-title"><h2>Wykonawcy</h2></div>
+  <div id="featured" class="grid"></div>
 </section>
 
-<section>
-<div class="grid">
-<div class="panel"><h2 id="count">33</h2><span class="muted">WYKONAWCÓW</span></div>
-<div class="panel"><h2 id="favCount">0</h2><span class="muted">ULUBIONYCH</span></div>
-<div class="panel"><h2 id="voteCount">0</h2><span class="muted">GŁOSÓW</span></div>
-<div class="panel"><h2>5.0</h2><span class="muted">WERSJA</span></div>
-</div>
+<section id="artists" class="page hidden">
+  <div class="section-title">
+    <h2>Wykonawcy</h2>
+    <span id="artistCount" class="pill"></span>
+  </div>
+  <input id="search" placeholder="Szukaj wykonawcy..." oninput="renderArtists()">
+  <div id="artistGrid" class="grid"></div>
 </section>
 
-<section id="artists">
-<h2>🎤 Wykonawcy</h2>
-<p class="muted">Wyszukaj artystę i otwórz jego profil.</p>
-<input id="search" placeholder="🔎 Szukaj rapera...">
-<div class="row">
-<button data-filter="all">Wszyscy</button>
-<button data-filter="popular">Popularni</button>
-<button data-filter="favorites">Ulubieni</button>
-<button id="random">🎲 Losuj</button>
-</div>
-<br>
-<div class="grid" id="artistGrid"></div>
-<p class="muted" id="empty" hidden>Nie znaleziono wykonawców.</p>
+<section id="ranking" class="page hidden">
+  <div class="section-title"><h2>Ranking RAPZONE</h2></div>
+  <div id="rankingList" class="grid"></div>
 </section>
 
-<section id="ranking">
-<h2>🏆 Ranking RAPZONE</h2>
-<p class="muted">Głosowanie zapisuje się w tej przeglądarce.</p>
-<div class="panel" id="rankingList"></div>
+<section id="account" class="page hidden">
+  <div class="panel" style="max-width:520px;margin:auto">
+    <h2>Konto RAPZONE</h2>
+    <div id="accountInfo" class="muted">Zaloguj się lub utwórz konto.</div>
+    <div id="authForms">
+      <label>Nazwa użytkownika</label>
+      <input id="username" placeholder="np. rapfan123">
+      <label>E-mail</label>
+      <input id="email" type="email" placeholder="email@example.com">
+      <label>Hasło</label>
+      <input id="password" type="password" placeholder="Minimum 6 znaków">
+      <div class="row">
+        <button onclick="signUp()">Rejestracja</button>
+        <button onclick="signIn()">Zaloguj</button>
+      </div>
+    </div>
+    <button id="logout" class="hidden" onclick="signOut()">Wyloguj</button>
+    <p id="authMessage" class="muted"></p>
+  </div>
 </section>
 
-<section id="music">
-<h2>🎧 Muzyka</h2>
-<div class="panel">
-<h3>Playlista RAPZONE</h3>
-<iframe title="Spotify" src="https://open.spotify.com/embed/playlist/0eQerlPm2Yy9eUHCm57Ye6?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-</div>
-<div class="grid">
-<div class="panel"><h3>Spotify</h3><a class="btn" target="_blank" rel="noopener" href="https://open.spotify.com/search/polski%20rap">Otwórz Spotify</a></div>
-<div class="panel"><h3>YouTube</h3><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=polski+rap">Otwórz YouTube</a></div>
-<div class="panel"><h3>Apple Music</h3><a class="btn" target="_blank" rel="noopener" href="https://music.apple.com/pl/browse">Otwórz Apple Music</a></div>
-</div>
+<section id="artistDetail" class="page hidden">
+  <button onclick="showPage('artists')">← Wróć</button>
+  <div id="artistContent"></div>
 </section>
 
-<section id="community">
-<h2>💜 Twoja kolekcja</h2>
-<div class="panel">
-<p>Twoje ulubione profile zapisują się w przeglądarce.</p>
-<button id="showFavorites">Pokaż ulubionych</button>
-</div>
+<section id="admin" class="page hidden">
+  <div class="section-title"><h2>Panel administratora</h2></div>
+  <div class="panel">
+    <h3>Dodaj wykonawcę</h3>
+    <label>Nazwa</label><input id="newArtistName">
+    <label>Opis</label><textarea id="newArtistDesc"></textarea>
+    <label>URL zdjęcia</label><input id="newArtistImage" placeholder="https://...">
+    <button onclick="addArtist()">Dodaj wykonawcę</button>
+  </div>
+  <div class="panel" style="margin-top:15px">
+    <h3>Dodaj album</h3>
+    <label>Wykonawca</label><select id="albumArtist"></select>
+    <label>Tytuł</label><input id="newAlbumTitle">
+    <label>Data wydania</label><input id="newAlbumDate" type="date">
+    <label>Typ</label>
+    <select id="newAlbumType">
+      <option value="album">Album</option>
+      <option value="EP">EP</option>
+      <option value="single">Singiel</option>
+    </select>
+    <label>Link Spotify</label><input id="newAlbumSpotify">
+    <button onclick="addAlbum()">Dodaj album</button>
+  </div>
+  <p id="adminMessage" class="muted"></p>
 </section>
 
-<section id="quiz">
-<h2>🧠 Quiz polskiego rapu</h2>
-<div class="panel" id="quizArea"></div>
-</section>
 </main>
-
-<footer>
-<div class="logo">RAPZONE 5.0</div>
-Fanowska strona o polskim rapie.<br>
-© <span id="year"></span> RAPZONE
-</footer>
-
-<div class="modal" id="modal">
-<div class="modalbox">
-<div class="modalhead">
-<strong>PROFIL RAPERA</strong>
-<button class="close" id="close">×</button>
-</div>
-<div id="profile"></div>
-</div>
-</div>
+<footer>RAPZONE • Fanowska baza polskiego rapu</footer>
 
 <script>
-"use strict";
+const SUPABASE_URL="https://einbapxyqktfrnxdfidi.supabase.co";
+const SUPABASE_KEY="sb_publishable_ZLbJwRGgBf6WlgWTAOxqCg_5F6XnHq6";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const artists=[
-["Mata","Młody Matczak",true],
-["Malik Montana","GM2L",true],
-["White 2115","SBM Label",true],
-["Żabson","Internaziomale",true],
-["Sentino","Solowy artysta",false],
-["Young Igi","OIO",false],
-["Bedoes 2115","2115",true],
-["Major SPZ","Rap",false],
-["Majki","Rap",false],
-["Cypis","Rap",false],
-["Tax Free","Rap",false],
-["Kazior","Rap",false],
-["730 Huncho","Rap",false],
-["OIO","Kolektyw",false],
-["Kubi Producent","Producent",false],
-["Białas","SBM",false],
-["Lanek","Producent",false],
-["Otsochodzi","Rap",false],
-["Gang Albanii","Projekt",false],
-["Kaz Bałagane","Rap",false],
-["Sobel","Rap",true],
-["Oki","Rap",true],
-["Taco Hemingway","Rap",true],
-["Szpaku","GUGU",true],
-["Kukon","Rap",false],
-["Gibbs","Rap",false],
-["Chivas","Rap",false],
-["Fukaj","Rap",false],
-["Jan-rapowanie","Rap",false],
-["Bambi","Rap",false],
-["Young Leosia","Rap",false],
-["Avi","Rap",false],
-["PRO8L3M","Duet",false]
-].map((x,id)=>({id,name:x[0],tag:x[1],popular:x[2]}));
-
+let artists=[],user=null,profile=null,currentArtist=null;
 const $=id=>document.getElementById(id);
-const read=(key,defaultValue)=>{
- try{return JSON.parse(localStorage.getItem(key))??defaultValue}
- catch{return defaultValue}
-};
-const save=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
 
-let favorites=read("rz_favorites",[]);
-let votes=read("rz_votes",{});
-let filter="all";
-let current=null;
-
-function esc(value){
- return String(value).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[c]);
+function msg(id,text,ok=false){
+  $(id).textContent=text;
+  $(id).className=ok?"success":"danger";
+}
+function esc(s=""){
+  return String(s).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+function safeUrl(s){
+  try{
+    let u=new URL(s);
+    return ["http:","https:"].includes(u.protocol)?u.href:"";
+  }catch{return "";}
+}
+function showPage(id){
+  document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
+  $(id).classList.remove("hidden");
+  if(id==="ranking")loadRanking();
+  if(id==="admin")loadAdmin();
 }
 
-function initials(name){
- return name.split(/[\s-]/).map(x=>x[0]||"").join("").slice(0,3).toUpperCase();
+async function init(){
+  const {data:{session}}=await db.auth.getSession();
+  user=session?.user||null;
+  await refreshProfile();
+  await loadArtists();
+  db.auth.onAuthStateChange(async(_e,s)=>{
+    user=s?.user||null;
+    await refreshProfile();
+  });
 }
 
-function render(){
- const q=$("search").value.toLocaleLowerCase("pl").trim();
- let list=artists.filter(a=>a.name.toLocaleLowerCase("pl").includes(q));
- if(filter==="popular")list=list.filter(a=>a.popular);
- if(filter==="favorites")list=list.filter(a=>favorites.includes(a.id));
-
- $("artistGrid").innerHTML=list.map(a=>`
- <article class="card">
- <div class="art">${esc(initials(a.name))}</div>
- <div class="cardbody">
- <h3>${esc(a.name)}</h3>
- <p>${esc(a.tag)}</p>
- <div class="row">
- <button class="primary" data-open="${a.id}">Profil</button>
- <button data-fav="${a.id}">${favorites.includes(a.id)?"💜":"♡"}</button>
- </div>
- </div>
- </article>`).join("");
-
- $("empty").hidden=list.length>0;
- $("count").textContent=artists.length;
- $("favCount").textContent=favorites.length;
- $("voteCount").textContent=Object.values(votes).reduce((a,b)=>a+b,0);
+async function refreshProfile(){
+  profile=null;
+  if(user){
+    const {data}=await db.from("profiles")
+      .select("username,role").eq("id",user.id).maybeSingle();
+    profile=data||null;
+  }
+  $("authStatus").textContent=user?(profile?.username||user.email):"Niezalogowano";
+  $("authForms").classList.toggle("hidden",!!user);
+  $("logout").classList.toggle("hidden",!user);
+  $("accountInfo").textContent=user
+    ?`Zalogowano jako ${profile?.username||user.email} • Rola: ${profile?.role||"user"}`
+    :"Zaloguj się lub utwórz konto.";
+  $("adminNav").classList.toggle("hidden",profile?.role!=="admin");
 }
 
-function toggleFavorite(id){
- favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
- save("rz_favorites",favorites);
- render();
+async function signUp(){
+  let email=$("email").value.trim();
+  let password=$("password").value;
+  let username=$("username").value.trim();
+  if(!email||password.length<6||!username)
+    return msg("authMessage","Wpisz nazwę, e-mail i hasło (min. 6 znaków).");
+  let {error}=await db.auth.signUp({
+    email,password,options:{data:{username}}
+  });
+  msg("authMessage",error?.message||"Konto utworzone. Jeśli wymagane, potwierdź e-mail.",!error);
+}
+async function signIn(){
+  let {error}=await db.auth.signInWithPassword({
+    email:$("email").value.trim(),password:$("password").value
+  });
+  msg("authMessage",error?.message||"Zalogowano.",!error);
+  if(!error)await refreshProfile();
+}
+async function signOut(){
+  await db.auth.signOut();
+  user=null;
+  await refreshProfile();
 }
 
-function openProfile(id){
- current=id;
- const a=artists.find(x=>x.id===id);
- if(!a)return;
- $("profile").innerHTML=`
- <div class="profile">
- <div class="avatar">${esc(initials(a.name))}</div>
- <div><h2 id="profileName">${esc(a.name)}</h2>
- <p class="muted">${esc(a.tag)}</p>
- <button id="profileFav">${favorites.includes(id)?"💜 Usuń z ulubionych":"♡ Dodaj do ulubionych"}</button></div>
- </div>
- <div class="tabs">
- <button data-tab="about">Informacje</button>
- <button data-tab="music">Muzyka</button>
- <button data-tab="links">Platformy</button>
- </div>
- <div class="tabbody" id="tabBody">
- <h3>O wykonawcy</h3>
- <p>Odkrywaj twórczość artysty ${esc(a.name)}.</p>
- <p>Oficjalne informacje i biografie należy uzupełniać ze sprawdzonych źródeł.</p>
- </div>`;
- $("modal").classList.add("open");
- $("profileFav").onclick=()=>{
- toggleFavorite(id);
- openProfile(id);
- };
- $("profile").querySelectorAll("[data-tab]").forEach(b=>{
- b.onclick=()=>profileTab(b.dataset.tab);
- });
+async function loadArtists(){
+  let {data,error}=await db.from("artists").select("*").order("name");
+  if(error){
+    console.error(error);
+    $("artistGrid").innerHTML='<p class="danger">Błąd połączenia z bazą. Sprawdź ustawienia Supabase.</p>';
+    return;
+  }
+  artists=data||[];
+  renderArtists();
+  $("featured").innerHTML=artists.slice(0,6).map(artistCard).join("");
+  $("artistCount").textContent=artists.length+" wykonawców";
+}
+function artistCard(a){
+  let img=safeUrl(a.image_url);
+  return `<article class="card" onclick="openArtist('${a.id}')">
+    <div class="cover">${img?`<img src="${esc(img)}" alt="">`:esc((a.name||"?").slice(0,2).toUpperCase())}</div>
+    <h3>${esc(a.name)}</h3>
+    <p class="muted">${esc((a.description||"Polski wykonawca").slice(0,85))}</p>
+  </article>`;
+}
+function renderArtists(){
+  let q=($("search")?.value||"").toLowerCase();
+  $("artistGrid").innerHTML=artists
+    .filter(a=>a.name.toLowerCase().includes(q))
+    .map(artistCard).join("")||'<p class="muted">Nie znaleziono wykonawcy.</p>';
 }
 
-function profileTab(tab){
- const a=artists.find(x=>x.id===current);
- const q=encodeURIComponent(a.name+" polski rap");
- if(tab==="about"){
- $("tabBody").innerHTML=`<h3>O wykonawcy</h3><p>${esc(a.name)} — profil wykonawcy RAPZONE.</p>`;
- }
- if(tab==="music"){
- $("tabBody").innerHTML=`
- <h3>Muzyka ${esc(a.name)}</h3>
- <p><a target="_blank" rel="noopener" href="https://open.spotify.com/search/${q}">🟢 Szukaj na Spotify</a></p>
- <p><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${q}">▶ Szukaj na YouTube</a></p>
- <p><a target="_blank" rel="noopener" href="https://music.apple.com/pl/search?term=${q}">🍎 Szukaj w Apple Music</a></p>`;
- }
- if(tab==="links"){
- $("tabBody").innerHTML=`
- <h3>Platformy</h3>
- <p><a target="_blank" rel="noopener" href="https://open.spotify.com/search/${q}">Spotify</a></p>
- <p><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${q}">YouTube</a></p>
- <p><a target="_blank" rel="noopener" href="https://music.apple.com/pl/search?term=${q}">Apple Music</a></p>`;
- }
+async function openArtist(id){
+  currentArtist=artists.find(a=>String(a.id)===String(id));
+  if(!currentArtist)return;
+  showPage("artistDetail");
+  let a=currentArtist;
+  let img=safeUrl(a.banner_url)||safeUrl(a.image_url);
+  $("artistContent").innerHTML=`
+    <div class="hero" style="margin-top:18px">
+      ${img?`<div class="cover" style="height:210px;margin-bottom:15px"><img src="${esc(img)}"></div>`:""}
+      <h1>${esc(a.name)}</h1>
+      <p class="muted">${esc(a.description||"")}</p>
+      <div class="row">
+        <button onclick="vote('${a.id}')">👍 Głosuj</button>
+        ${safeUrl(a.spotify_url)?`<a class="btn" target="_blank" rel="noopener" href="${esc(safeUrl(a.spotify_url))}">Spotify</a>`:""}
+        ${safeUrl(a.youtube_url)?`<a class="btn" target="_blank" rel="noopener" href="${esc(safeUrl(a.youtube_url))}">YouTube</a>`:""}
+      </div>
+    </div>
+    <div class="section-title"><h2>Albumy i single</h2></div>
+    <div id="albumGrid" class="grid"></div>
+    <div class="section-title"><h2>Komentarze</h2></div>
+    <div class="panel">
+      ${user?'<textarea id="commentText" placeholder="Napisz komentarz..."></textarea><button onclick="addComment()">Opublikuj</button>':'<p class="muted">Zaloguj się, aby dodać komentarz.</p>'}
+      <div id="comments"></div>
+    </div>`;
+  loadAlbums(a.id);
+  loadComments(a.id);
 }
 
-function closeProfile(){
- $("modal").classList.remove("open");
- current=null;
+async function loadAlbums(id){
+  let {data,error}=await db.from("albums").select("*")
+    .eq("artist_id",id).order("release_date",{ascending:false});
+  $("albumGrid").innerHTML=error
+    ?'<p class="danger">Nie udało się pobrać albumów.</p>'
+    :(data||[]).map(x=>`
+      <div class="card">
+        <div class="cover">${safeUrl(x.cover_url)?`<img src="${esc(safeUrl(x.cover_url))}">`:"♫"}</div>
+        <h3>${esc(x.title)}</h3>
+        <p class="muted">${esc(x.album_type||"Album")} • ${esc(x.release_date||"")}</p>
+        ${safeUrl(x.spotify_url)?`<a class="btn" target="_blank" rel="noopener" href="${esc(safeUrl(x.spotify_url))}">Spotify</a>`:""}
+      </div>`).join("")||'<p class="muted">Brak albumów w bazie.</p>';
 }
-
-function ranking(){
- const sorted=[...artists].sort((a,b)=>(votes[b.id]||0)-(votes[a.id]||0));
- $("rankingList").innerHTML=sorted.slice(0,15).map((a,i)=>`
- <div class="rank">
- <b>#${i+1}</b><span>${esc(a.name)}</span>
- <small>${votes[a.id]||0} głosów</small>
- <button data-vote="${a.id}">Głosuj</button>
- </div>`).join("");
+async function loadComments(id){
+  let {data,error}=await db.from("comments")
+    .select("content,created_at,profiles(username)")
+    .eq("artist_id",id).order("created_at",{ascending:false}).limit(50);
+  $("comments").innerHTML=error
+    ?'<p class="danger">Nie udało się pobrać komentarzy.</p>'
+    :(data||[]).map(c=>`
+      <div class="comment">
+        <b>${esc(c.profiles?.username||"Użytkownik")}</b>
+        <p>${esc(c.content)}</p>
+        <small class="muted">${new Date(c.created_at).toLocaleString("pl-PL")}</small>
+      </div>`).join("")||'<p class="muted">Brak komentarzy.</p>';
 }
-
-const questions=[
- {q:"Kto wydał album 100 dni do matury?",a:["Mata","Oki","Sobel","Żabson"],c:0},
- {q:"Który projekt jest duetem?",a:["PRO8L3M","Bambi","Fukaj","Gibbs"],c:0},
- {q:"Z jakim kolektywem kojarzony jest Bedoes 2115?",a:["2115","OIO","GM2L","GUGU"],c:0},
- {q:"Kto jest producentem z tej listy?",a:["Kubi Producent","Taco Hemingway","Bambi","Szpaku"],c:0}
-];
-let qi=0,score=0,answered=false;
-
-function drawQuiz(){
- const q=questions[qi];
- $("quizArea").innerHTML=`
- <p class="muted">PYTANIE ${qi+1}/${questions.length} • WYNIK ${score}</p>
- <h3>${esc(q.q)}</h3>
- ${q.a.map((a,i)=>`<p><button data-answer="${i}">${esc(a)}</button></p>`).join("")}
- <p id="feedback" class="muted"></p>
- <button id="next" class="primary" hidden>Dalej →</button>`;
+async function addComment(){
+  let content=$("commentText")?.value.trim();
+  if(!content||!user)return;
+  let {error}=await db.from("comments").insert({
+    user_id:user.id,artist_id:currentArtist.id,content
+  });
+  if(error)return alert(error.message);
+  $("commentText").value="";
+  loadComments(currentArtist.id);
 }
-
-$("quizArea").addEventListener("click",e=>{
- const answer=e.target.closest("[data-answer]");
- if(answer&&!answered){
- answered=true;
- const q=questions[qi];
- if(Number(answer.dataset.answer)===q.c){
- score++;
- $("feedback").textContent="✅ Dobra odpowiedź!";
- }else{
- $("feedback").textContent="❌ Poprawna odpowiedź: "+q.a[q.c];
- }
- $("next").hidden=false;
- }
- if(e.target.id==="next"){
- qi++;
- if(qi>=questions.length){
- $("quizArea").innerHTML=`<h3>Koniec quizu!</h3><p>Wynik: ${score}/${questions.length}</p><button id="restart">Zagraj ponownie</button>`;
- }else{
- answered=false;
- drawQuiz();
- }
- }
- if(e.target.id==="restart"){
- qi=0;score=0;answered=false;drawQuiz();
- }
-});
-
-$("artistGrid").addEventListener("click",e=>{
- const open=e.target.closest("[data-open]");
- const fav=e.target.closest("[data-fav]");
- if(open)openProfile(Number(open.dataset.open));
- if(fav)toggleFavorite(Number(fav.dataset.fav));
-});
-
-$("search").addEventListener("input",render);
-
-document.querySelectorAll("[data-filter]").forEach(b=>{
- b.onclick=()=>{
- filter=b.dataset.filter;
- render();
- };
-});
-
-$("rankingList").addEventListener("click",e=>{
- const b=e.target.closest("[data-vote]");
- if(!b)return;
- const id=Number(b.dataset.vote);
- votes[id]=(votes[id]||0)+1;
- save("rz_votes",votes);
- ranking();
- render();
-});
-
-$("close").onclick=closeProfile;
-$("modal").onclick=e=>{if(e.target===$("modal"))closeProfile()};
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeProfile()});
-
-$("random").onclick=()=>{
- openProfile(Math.floor(Math.random()*artists.length));
-};
-
-$("showFavorites").onclick=()=>{
- filter="favorites";
- render();
- location.hash="artists";
-};
-
-$("theme").onclick=()=>{
- document.body.classList.toggle("light");
- const light=document.body.classList.contains("light");
- localStorage.setItem("rz_theme",light?"light":"dark");
- $("theme").textContent=light?"🌙":"☀️";
-};
-
-if(localStorage.getItem("rz_theme")==="light"){
- document.body.classList.add("light");
- $("theme").textContent="🌙";
+async function vote(id){
+  if(!user)return alert("Zaloguj się, aby głosować.");
+  let {error}=await db.from("votes").insert({
+    user_id:user.id,artist_id:id
+  });
+  if(error)return alert(error.code==="23505"
+    ?"Już głosowałeś na tego wykonawcę.":error.message);
+  alert("Twój głos został zapisany!");
 }
-
-$("year").textContent=new Date().getFullYear();
-render();
-ranking();
-drawQuiz();
+async function loadRanking(){
+  let {data,error}=await db.from("votes").select("artist_id");
+  if(error){$("rankingList").textContent="Nie udało się pobrać rankingu.";return;}
+  let counts={};
+  (data||[]).forEach(v=>counts[v.artist_id]=(counts[v.artist_id]||0)+1);
+  $("rankingList").innerHTML=[...artists]
+    .sort((a,b)=>(counts[b.id]||0)-(counts[a.id]||0))
+    .map((a,i)=>`
+      <div class="card" onclick="openArtist('${a.id}')">
+        <span class="pill">#${i+1} • ${counts[a.id]||0} głosów</span>
+        <h3>${esc(a.name)}</h3>
+      </div>`).join("");
+}
+async function loadAdmin(){
+  if(profile?.role!=="admin"){showPage("home");return;}
+  $("albumArtist").innerHTML=artists
+    .map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join("");
+}
+async function addArtist(){
+  if(profile?.role!=="admin")return;
+  let name=$("newArtistName").value.trim();
+  if(!name)return msg("adminMessage","Podaj nazwę wykonawcy.");
+  let {error}=await db.from("artists").insert({
+    name,
+    description:$("newArtistDesc").value.trim(),
+    image_url:safeUrl($("newArtistImage").value)||null
+  });
+  if(error)return msg("adminMessage",error.message);
+  msg("adminMessage","Dodano wykonawcę.",true);
+  await loadArtists();
+  loadAdmin();
+}
+async function addAlbum(){
+  if(profile?.role!=="admin")return;
+  let title=$("newAlbumTitle").value.trim();
+  if(!title)return msg("adminMessage","Podaj tytuł albumu.");
+  let {error}=await db.from("albums").insert({
+    artist_id:$("albumArtist").value,
+    title,
+    release_date:$("newAlbumDate").value||null,
+    album_type:$("newAlbumType").value,
+    spotify_url:safeUrl($("newAlbumSpotify").value)||null
+  });
+  if(error)return msg("adminMessage",error.message);
+  msg("adminMessage","Dodano album.",true);
+}
+init();
 </script>
 </body>
 </html>
