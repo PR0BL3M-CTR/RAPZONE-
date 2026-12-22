@@ -15,6 +15,7 @@ button,input,textarea{font:inherit;color:inherit}
 button{border-radius:10px;cursor:pointer;background:transparent;border:2px solid var(--line);padding:8px 14px;font-weight:800}
 button:hover,button:focus-visible{border-color:var(--hi)}
 .hi{background:var(--hi);border-color:var(--hi);color:var(--bg)}
+select{font:inherit;background:#0b0613;color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:8px}
 input,textarea{width:100%;background:#0b0613;border:2px solid var(--line);padding:10px}
 header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 4%;border-bottom:2px solid var(--line)}
 .logo{font-size:34px;color:var(--hi)}
@@ -27,6 +28,7 @@ main{padding:0 4%}
 .card:hover,.card.on{transform:translateY(-4px);border-color:var(--hi);box-shadow:0 0 24px #9333ea88}
 .pic{aspect-ratio:1;display:grid;place-items:center;background:#24113f center/cover;font:900 56px 'Big Shoulders Display',Impact}
 .card b{display:block;padding:6px 6px 0}.card small{color:var(--hi)}
+#ranking button:nth-child(-n+3){border-color:var(--hi);font-size:20px;padding:14px}
 #ranking button{display:flex;justify-content:space-between;width:100%;margin-top:6px;background:linear-gradient(90deg,#4c1d95 var(--w),transparent var(--w))}
 h3{font-size:32px;margin:24px 0 8px}
 #name{font-size:clamp(44px,7vw,90px);overflow-wrap:anywhere}
@@ -66,10 +68,14 @@ dialog input{margin-bottom:10px}
 </section>
 <main>
  <section>
-  <h3>Ranking: najlepszy raper</h3><p>Kliknij rapera, żeby go otworzyć i oddać głos.</p><div id="ranking"></div>
+  <h3>Zgadnij rapera</h3><p>5 rund. Słuchasz fragmentu i wybierasz, kto nawija. Im szybciej, tym więcej punktów.</p>
+  <button class="hi" id="quizStart">Zagraj</button><p id="quizInfo" role="status"></p><div class="row" id="quizBox"></div><div id="scores"></div>
+  <h3>Moja playlista</h3><div class="row"><button id="favPlay">Odtwórz moją playlistę</button></div><div id="favs"></div>
+  <h3>Bitwa raperów</h3><p>Kliknij tego, którego wolisz. Jeden głos na każdą parę.</p><div class="row" id="battle"></div><div id="battleTop"></div>
+  <h3>Ranking raperów</h3><p>Kliknij rapera, żeby go otworzyć i oddać głos.</p><div id="ranking"></div>
   <h3>Raperzy (kliknij zdjęcie)</h3><input id="search" placeholder="Szukaj rapera" aria-label="Szukaj rapera"><div id="artists"></div>
   <h2 id="name">Wybierz rapera</h2>
-  <div class="row" id="actions" hidden><button id="vote">Zagłosuj</button><button id="spotify">Otwórz w Spotify</button></div>
+  <div class="row" id="actions" hidden><button id="vote">Zagłosuj</button><button id="spotify">Otwórz w Spotify</button><button id="share">Kopiuj link</button><select id="rate" aria-label="Twoja ocena"></select><b id="avg"></b></div>
   <p id="status" role="status"></p>
   <div class="grid" id="albums"></div>
   <div id="tracks"></div>
@@ -83,7 +89,7 @@ dialog input{margin-bottom:10px}
 </main>
 <section id="admin">
  <h3>Panel admina</h3>
- <div class="row"><input id="newName" placeholder="Nazwa wykonawcy"><input id="newImg" placeholder="Link do zdjęcia (https://…)"><button id="setImg">Zmień zdjęcie wybranego</button><button id="add">Dodaj wykonawcę</button><button id="import">Importuj wybranego do bazy</button></div>
+ <div class="row"><input id="newName" placeholder="Nazwa wykonawcy"><input id="newImg" placeholder="Link do zdjęcia (https://…)"><button id="setImg">Zmień zdjęcie wybranego</button><button id="add">Dodaj wykonawcę</button><button id="remove">Usuń wybranego rapera</button><button id="import">Importuj wybranego do bazy</button></div>
 </section>
 <div id="player">
  <div id="disc"></div>
@@ -141,11 +147,11 @@ async function loadRanking(){
  const {data,error}=await db.from("votes").select("artist_id");
  if(error)return $("ranking").textContent="Nie udało się pobrać rankingu.";
  const n={};data.forEach(v=>n[v.artist_id]=(n[v.artist_id]||0)+1);
- const top=artists.filter(a=>n[a.id]).sort((a,b)=>n[b.id]-n[a.id]).slice(0,10);
- if(!top.length)return $("ranking").textContent="Brak głosów. Oddaj pierwszy!";
+ const top=artists.filter(a=>a.id).sort((a,b)=>(n[b.id]||0)-(n[a.id]||0)||a.name.localeCompare(b.name,"pl"));
+ if(!top.length)return $("ranking").textContent="Brak raperów w bazie.";
  $("ranking").replaceChildren(...top.map((a,i)=>{
-  const b=el("button");b.style.setProperty("--w",100*n[a.id]/n[top[0].id]+"%");
-  b.append(el("span",`${i+1}. ${a.name}`),el("span","głosy: "+n[a.id]));
+  const b=el("button");b.style.setProperty("--w",100*(n[a.id]||0)/(n[top[0].id]||1)+"%");
+  b.append(el("span",`${["🥇","🥈","🥉"][i]||i+1+"."} ${a.name}`),el("span","głosy: "+(n[a.id]||0)));
   b.onclick=()=>{select(a);$("name").scrollIntoView({behavior:"smooth"})};return b}));
 }
 
@@ -154,10 +160,11 @@ async function select(a){
  renderArtists();
  $("name").textContent=a.name;$("actions").hidden=false;
  $("albums").replaceChildren();$("tracks").replaceChildren();
- $("community").hidden=!a.id;$("vote").hidden=!a.id;
+ $("community").hidden=!a.id;$("vote").hidden=!a.id;$("rate").hidden=!a.id;$("avg").textContent="";
  $("comTitle").textContent="Komentarze: "+a.name;
  $("comments").replaceChildren();
- if(a.id){loadVote();loadComments()}
+ if(a.id){loadVote();loadRating();loadComments()}
+ history.replaceState(null,"","#"+encodeURIComponent(a.name));
  say("Szukam albumów…");
  try{
   const found=await itunes(`search?term=${encodeURIComponent(a.name)}&entity=musicArtist&limit=10`);
@@ -204,7 +211,8 @@ async function showTracks(al){
    btn.onclick=()=>{queue=songs.filter(x=>x.previewUrl);start(queue.indexOf(s))};
    const ms=s.trackTimeMillis||0;
    row.dataset.id=s.trackId;
-   row.append(el("span",i+1),el("span",s.trackName),el("span",`${Math.floor(ms/60000)}:${String(Math.floor(ms/1000)%60).padStart(2,"0")}`),btn);
+   const fav=el("button","♡");fav.setAttribute("aria-label","Dodaj do playlisty");fav.onclick=()=>addFav(s);
+   row.append(el("span",i+1),el("span",s.trackName),el("span",`${Math.floor(ms/60000)}:${String(Math.floor(ms/1000)%60).padStart(2,"0")}`),fav,btn);
    box.append(row)});
   box.scrollIntoView({behavior:"smooth"});
  }catch(e){box.replaceChildren(el("p",e.message))}
@@ -232,10 +240,13 @@ $("spotify").onclick=()=>window.open("https://open.spotify.com/search/"+encodeUR
 async function loadArtists(){
  if(!db)return;
  const {data}=await db.from("artists").select("*");
- (data||[]).forEach(d=>{
+ if(data?.length>=10)artists=data.map(d=>Object.assign(artists.find(x=>x.id===d.id||x.name===d.name)||{},d));
+ else (data||[]).forEach(d=>{
   const a=artists.find(x=>x.name.toLowerCase()===d.name.toLowerCase());
   if(a)Object.assign(a,d);else artists.push(d)});
- renderArtists();loadRanking();
+ renderArtists();loadRanking();newBattle();loadBattleTop();
+ const h=decodeURIComponent(location.hash.slice(1)), a=artists.find(x=>x.name===h);
+ if(a)select(a);
 }
 async function refreshUser(){
  user=(await db.auth.getUser()).data.user;
@@ -245,6 +256,7 @@ async function refreshUser(){
  $("authBtn").textContent=user?"Wyloguj":"Zaloguj się";
  admin=p?.role==="admin";
  $("admin").style.display=admin?"block":"none";
+ loadFavs();
  if(current?.id)loadVote();
  if(!current||current.id)loadComments();
 }
@@ -316,8 +328,110 @@ $("import").onclick=async()=>{
  say(error?error.message:"Import zakończony.");
 };
 
+// playlista
+let favs=[];
+async function loadFavs(){
+ favs=user?((await db.from("favorites").select("track_id,song").eq("user_id",user.id)).data||[]):[];
+ if(!favs.length)return $("favs").textContent=user?"Pusto. Kliknij ♡ przy utworze.":"Zaloguj się, żeby zapisywać utwory.";
+ $("favs").replaceChildren(...favs.map(f=>{
+  const row=el("div",null,"track"),x=el("button","Usuń");
+  row.dataset.id=f.track_id;
+  x.onclick=async()=>{await db.from("favorites").delete().eq("user_id",user.id).eq("track_id",f.track_id);loadFavs()};
+  row.append(el("span","♥"),el("span",`${f.song.artistName}: ${f.song.trackName}`),x);return row}));
+}
+async function addFav(s){
+ if(!user)return $("dlg").showModal();
+ const {trackId,trackName,artistName,previewUrl,artworkUrl100}=s;
+ const {error}=await db.from("favorites").upsert({user_id:user.id,track_id:trackId,song:{trackId,trackName,artistName,previewUrl,artworkUrl100}});
+ if(error)say(error.message);else loadFavs();
+}
+$("favPlay").onclick=()=>{queue=favs.map(f=>f.song).filter(s=>s.previewUrl);start(0)};
+
+// quiz
+const clip=new Audio(), mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+let round=0, points=0;
+async function nextRound(){
+ $("quizBox").replaceChildren();
+ if(round===5)return endQuiz();
+ $("quizInfo").textContent="Losuję…";
+ try{
+  const four=mix(artists).slice(0,4), good=four[0];
+  const songs=(await itunes(`search?term=${encodeURIComponent(good.name)}&entity=song&attribute=artistTerm&limit=25`))
+   .filter(s=>s.previewUrl&&s.artistName.toLowerCase().includes(good.name.toLowerCase()));
+  if(!songs.length)return nextRound();
+  audio.pause();clip.src=mix(songs)[0].previewUrl;await clip.play().catch(()=>{});
+  const t=Date.now();round++;
+  $("quizInfo").textContent=`Runda ${round}/5, punkty: ${points}. Kto to?`;
+  $("quizBox").replaceChildren(...mix(four).map(a=>{
+   const b=el("button",a.name);
+   b.onclick=()=>{
+    clip.pause();$("quizBox").replaceChildren();
+    const win=a===good, got=win?Math.max(10,100-Math.floor((Date.now()-t)/200)):0;points+=got;
+    $("quizInfo").textContent=win?`Dobrze! +${got}`:`Pudło, to ${good.name}.`;
+    setTimeout(nextRound,1500)};
+   return b}));
+ }catch(e){$("quizInfo").textContent=e.message;$("quizStart").disabled=false}
+}
+async function endQuiz(){
+ $("quizInfo").textContent=`Koniec! Twój wynik: ${points}`;$("quizStart").disabled=false;
+ if(!user)return;
+ const {error}=await db.from("quiz_scores").insert({user_id:user.id,points});
+ if(!error)loadScores();
+}
+async function loadScores(){
+ const {data}=await db.from("quiz_scores").select("points,profiles(username)").order("points",{ascending:false}).limit(5);
+ $("scores").replaceChildren(...(data||[]).map((s,i)=>el("div",`${i+1}. ${s.profiles?.username||"Gracz"}: ${s.points} pkt`)));
+}
+$("quizStart").onclick=()=>{round=0;points=0;$("quizStart").disabled=true;nextRound()};
+$("remove").onclick=async()=>{
+ if(!current?.id)return say("Najpierw wybierz rapera.");
+ if(!confirm(`Usunąć ${current.name} razem z głosami i komentarzami?`))return;
+ const {error}=await db.from("artists").delete().eq("id",current.id);
+ if(error)return say(error.message);
+ location.reload();
+};
+
+// oceny 1-10
+$("rate").append(new Option("Oceń 1-10",""),...Array.from({length:10},(_,i)=>new Option(i+1,i+1)));
+async function loadRating(){
+ const id=current.id;
+ const {data}=await db.from("ratings").select("score,user_id").eq("artist_id",id);
+ if(current.id!==id||!data)return;
+ $("avg").textContent=data.length?`Średnia: ${(data.reduce((s,x)=>s+x.score,0)/data.length).toFixed(1)} (ocen: ${data.length})`:"Brak ocen";
+ $("rate").value=data.find(x=>x.user_id===user?.id)?.score||"";
+}
+$("rate").onchange=async()=>{
+ if(!user)return $("dlg").showModal();
+ if(!$("rate").value)return;
+ const {error}=await db.from("ratings").upsert({user_id:user.id,artist_id:current.id,score:+$("rate").value});
+ if(error)say(error.message);else loadRating();
+};
+$("share").onclick=()=>navigator.clipboard.writeText(location.href).then(()=>say("Skopiowano link."),()=>say(location.href));
+
+// bitwy 1 na 1
+function newBattle(){
+ const [a,b]=mix(artists.filter(x=>x.id));
+ if(!b)return;
+ $("battle").replaceChildren(...[[a,b],[b,a]].map(([win,lose])=>{
+  const btn=el("button",win.name,"hi");
+  btn.onclick=async()=>{
+   if(!user)return $("dlg").showModal();
+   const [low,high]=[a.id,b.id].sort();
+   const {error}=await db.from("battles").upsert({user_id:user.id,a:low,b:high,winner:win.id});
+   if(error)return say(error.message);
+   await loadBattleTop();newBattle()};
+  return btn}));
+ const skip=el("button","Inna para");skip.onclick=newBattle;$("battle").append(skip);
+}
+async function loadBattleTop(){
+ const {data}=await db.from("battles").select("winner");
+ const n={};(data||[]).forEach(x=>n[x.winner]=(n[x.winner]||0)+1);
+ $("battleTop").replaceChildren(...artists.filter(a=>n[a.id]).sort((a,b)=>n[b.id]-n[a.id]).slice(0,5)
+  .map((a,i)=>el("div",`${i+1}. ${a.name}: wygrane ${n[a.id]}`)));
+}
+
 renderArtists();
-if(db){db.auth.onAuthStateChange(()=>setTimeout(refreshUser,0));loadArtists()}
+if(db){loadScores();db.auth.onAuthStateChange(()=>setTimeout(refreshUser,0));loadArtists()}
 </script>
 </body>
 </html>
